@@ -1,27 +1,37 @@
-# Reproduce the current GSM revision
+# Reproduce the nuclear-mass analysis
 
-Download and extract JPhysG_106072_Reproducibility_v1.2.1.zip from this repository
-or release v1.2.1. Start with public_release/README.md inside the ZIP.
+## Reproduce the baseline
+
+Use a fresh copy of the [main branch](https://github.com/ozalloum/nuclear-mass-models/tree/main). From the repository root, run
+
+```bash
+python -m pip install -r requirements.txt
+python code/reproduce_repository.py
+```
+
+The script regenerates the baseline figures and runs ten checks against the archived results. Look for `PASS` in the terminal. To run the checks alone, use `python code/verify_repository.py`.
+
+## Reproduce the extended analysis
+
+For a copy of `JPhysG_106072_Code_Data_v1.2.1.zip`, use the following workflow. The named archive has its own directory structure and includes the shell-exclusion analysis, chain bootstrap and regression estimates. GitHub’s automatic source archives preserve the original tag snapshot.
+
+Check the ZIP against its accompanying SHA-256 file. On Linux, run `sha256sum -c JPhysG_106072_Code_Data_v1.2.1.zip.sha256`. In Windows PowerShell, run `Get-FileHash .\JPhysG_106072_Code_Data_v1.2.1.zip -Algorithm SHA256` and compare the result with the checksum.
+
+Extract the ZIP and run these commands in a fresh Python environment. The tested version was Python 3.12.16.
 
 ```bash
 cd public_release
-python -m pip install -r requirements.review-tested.txt
+python -m pip install -r requirements.txt
 python reproduce_review_package.py --verify-only
-python reproduce_review_package.py --output ../JPhysG_106072_reproduction
+python reproduce_review_package.py --output ../mass-results
 ```
 
-The root-level code/reproduce_repository.py reproduces the historical baseline
-only. The current ZIP runner also covers the independent revision analyses, GSM,
-source checks and updated submission figures. The output directory must be new.
+Each run needs a new output directory.
 
-The reviewed environment used Python 3.13.9. Current successful checks are in
-public_release/validation_2026_11_03/. The named ZIP contains the reviewed update;
-the automatic source-code download for the tag retains its historical snapshot.
+- `mass-results/baseline/REPRODUCTION_RESULT.json` records 11 steps, 44 numerical CSV comparisons and checks of 19 frozen files.
+- `mass-results/confirmation/confirmation_results.json` contains the shell-exclusion correlations, 95% chain-bootstrap intervals, coverage and HC3 regression results.
+- `mass-results/confirmation/` also contains the regenerated spread–error and calcium plots.
 
-Final submission checks (4 November 2026):
-```bash
-python validation_2026_11_04/compute_false_consensus_intervals.py
-python validation_2026_11_04/verify_reviewed_tables.py --code-data . --supplement revision_work/submission/JPhysG_106072_Supplement.tex --report ../new_table_check.json
-```
-The complete runner now also recalculates the new event-frequency CSV. The
-original 43 scientific CSVs and 19 frozen inputs remain unchanged.
+The default run checks the archived DZ31 output. Add `--compile-dz31` for a fresh build with GNU Fortran. Repeating the calcium extraction requires the original source papers.
+
+[Release v1.2.1](https://github.com/ozalloum/nuclear-mass-models/releases/tag/v1.2.1)
