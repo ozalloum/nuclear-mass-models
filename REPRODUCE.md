@@ -13,9 +13,9 @@ The script regenerates the baseline figures and runs ten checks against the arch
 
 ## Reproduce the extended analysis
 
-For a copy of `JPhysG_106072_Code_Data_v1.2.1.zip`, use the following workflow. The named archive has its own directory structure and includes the shell-exclusion analysis, chain bootstrap and regression estimates. GitHub’s automatic source archives preserve the original tag snapshot.
+Download `JPhysG_106072_Code_Data_v1.2.2.zip` and its `.sha256` file from the [v1.2.2 release assets](https://github.com/ozalloum/nuclear-mass-models/releases/tag/v1.2.2). The named archive has its own directory structure and includes the shell-exclusion analysis, chain bootstrap and regression estimates. GitHub’s automatic source archives preserve the original tag snapshot.
 
-Check the ZIP against its accompanying SHA-256 file. On Linux, run `sha256sum -c JPhysG_106072_Code_Data_v1.2.1.zip.sha256`. In Windows PowerShell, run `Get-FileHash .\JPhysG_106072_Code_Data_v1.2.1.zip -Algorithm SHA256` and compare the result with the checksum.
+Check the ZIP against its accompanying SHA-256 file. On Linux, run `sha256sum -c JPhysG_106072_Code_Data_v1.2.2.zip.sha256`. In Windows PowerShell, run `Get-FileHash .\JPhysG_106072_Code_Data_v1.2.2.zip -Algorithm SHA256` and compare the result with the checksum.
 
 Extract the ZIP and run these commands in a fresh Python environment. The tested version was Python 3.12.16.
 
@@ -34,4 +34,15 @@ Each run needs a new output directory.
 
 The default run checks the archived DZ31 output. Add `--compile-dz31` for a fresh build with GNU Fortran. Repeating the calcium extraction requires the original source papers.
 
-[Release v1.2.1](https://github.com/ozalloum/nuclear-mass-models/releases/tag/v1.2.1)
+## Rebuild the input tables
+
+From `public_release`, open the directory containing the archived conversion record and follow its README.
+
+```bash
+cd baseline/revision_work/raw_source_audit/original_converters
+python check_conversions.py
+```
+
+The included raw inputs cover ten of the eleven conversions. For HFB-27, obtain the original [BRUSLIB export](https://www.astro.ulb.ac.be/bruslib/nucdata/hfb27-dat) separately and use `python check_conversions.py --bruslib /path/to/hfb27-dat`. The expected input checksum and the reconstruction record for all eleven tables are in `rebuild_record.json`.
+
+The FRDM2012 comparison is in `baseline/revision_work/raw_source_audit/FRDM2012_full_source_comparison.json` within the extracted distribution.
