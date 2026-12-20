@@ -4,7 +4,7 @@
 
 This repository provides the code and data for testing how closely disagreement between FRDM2012, HFB-27, DZ31 and WS4 tracks errors in predicted nuclear masses.
 
-[Release v1.2.1](https://github.com/ozalloum/nuclear-mass-models/releases/tag/v1.2.1) · [Reproduction instructions](REPRODUCE.md) · [Calcium data provenance](GSM_PROTOCOL_AMENDMENT.txt)
+[Release v1.2.2](https://github.com/ozalloum/nuclear-mass-models/releases/tag/v1.2.2) · [Reproduction instructions](REPRODUCE.md) · [Calcium data provenance](GSM_PROTOCOL_AMENDMENT.txt)
 
 ## Study design
 
@@ -16,6 +16,12 @@ The AME2012–2016 transition defines the development sample. The AME2016–2020
 | Broad | 71 | 0.329 | 52 | 0.155 |
 
 The cohorts overlap and cover nuclei close to previously measured masses. The correlations describe error ranking. Interval coverage is evaluated separately.
+
+## Code and data for the full analysis
+
+Download `JPhysG_106072_Code_Data_v1.2.2.zip`, its SHA-256 checksum and the [numerical supplement](https://github.com/ozalloum/nuclear-mass-models/releases/tag/v1.2.2) from the release assets. The named ZIP includes the analysis of nuclei away from shell closures, the regression estimates, the calcium comparison and the scripts for Figures 2 and 7. The [reproduction guide](REPRODUCE.md) gives the commands for the full analysis.
+
+Version 1.2.2 adds the recovered input conversion scripts and the reconstruction record for 11 tables. All 47 CSV files and the confirmation results in JSON match v1.2.1 byte for byte. The plotting code adds a small margin below zero in Figure 2 to keep marker outlines visible.
 
 ## Reproduce the baseline
 
